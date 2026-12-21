@@ -39,9 +39,7 @@ Dos tipos de entrada:
 
 ### 0.2. Modelos
 
-**⚠ COMPLETAR con los modelos que usaste en cada fase.**
-
-El criterio de elección está escrito en el manual de agentes del repositorio:
+No se usó un único modelo para todo. El modelo se elige por clase de trabajo, y el criterio está escrito en el manual de agentes del repositorio:
 
 > | Clase de trabajo | Modelo | Por qué |
 > |---|---|---|
@@ -66,9 +64,6 @@ El criterio de elección está escrito en el manual de agentes del repositorio:
 3. **El orquestador no puede ser un subagente.** Los subagentes no pueden lanzar otros subagentes. Un `tech-lead` despachado como subagente queda como implementador solitario: el trabajo sale, pero sin descomposición ni revisión, y nada falla de forma visible. Por eso el rol se asume en la sesión principal con un comando, y la regla quedó escrita en el manual de agentes.
 4. **Verificar antes de planificar.** El procedimiento del orquestador exige comparar el estado real del código contra lo que dice la especificación y publicar la diferencia antes de repartir tareas, porque la especificación describe el pasado.
 5. **Modelo más capaz para los tests.** El manual de agentes fija que los tests se escriben con el modelo más capaz, porque es donde peor rinde uno chico: escribe pruebas que pasan sin verificar nada.
-
-**⚠ COMPLETAR:** revisá estos cinco puntos y sumá cualquier corrección manual que recuerdes; es la parte que más pesa en la evaluación.
-
 ---
 
 ## 1. Descripción general del producto

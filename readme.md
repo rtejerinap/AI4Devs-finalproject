@@ -29,10 +29,9 @@ Plataforma web para un productor asesor de seguros. Un interesado cotiza desde u
 
 ### **0.4. URL del proyecto:**
 
-- Sitio público: https://pucaraseguros.click
-- Video de funcionamiento (2 a 3 minutos): **⚠ COMPLETAR con el enlace al video**
+Video de funcionamiento (2 minutos): https://drive.google.com/file/d/1pRwf77iXOzYV1CgLvO3eBd2bYd4ojHD8/view
 
-El panel de asesores requiere usuario. El video lo muestra sobre una instalación local con datos de prueba.
+El video muestra el sitio público y el panel de asesores sobre una instalación local con datos de prueba.
 
 ### 0.5. URL o archivo comprimido del repositorio
 
@@ -64,13 +63,13 @@ Fuera del alcance de esta entrega: la gestión de asegurados y pólizas y la bas
 
 ### **1.3. Diseño y experiencia de usuario:**
 
-**⚠ COMPLETAR con el enlace al video.** El video recorre, en este orden:
+[Video de funcionamiento](https://drive.google.com/file/d/1pRwf77iXOzYV1CgLvO3eBd2bYd4ojHD8/view) (2 minutos). El video recorre, en este orden:
 
 1. El sitio público y el cotizador por pasos hasta la confirmación con el código de solicitud.
 2. El ingreso al panel y la solicitud recién creada en el listado.
 3. El detalle de la solicitud: cambio de estado y una nota.
-4. La conversación de WhatsApp en el panel, tomar y liberar.
-5. La corrida de los tests.
+4. La conversación de WhatsApp en el panel: tomar, responder y liberar.
+5. La corrida en vivo de los tests de punta a punta.
 
 ### **1.4. Instrucciones de instalación:**
 
@@ -108,7 +107,12 @@ npm run dev
 
 Con los valores de ejemplo, `WHATSAPP_PROVIDER="mock"` hace que los mensajes se registren en consola en lugar de enviarse, y `COTIZADOR_PROVIDER="off"` apaga el cotizador externo. Así la instalación local no envía nada a nadie.
 
-**⚠ COMPLETAR:** paso para cargar un catálogo de marcas y modelos de prueba. En producción el catálogo se importa desde otro sistema; para la instalación local hace falta una semilla con datos ficticios.
+En producción el catálogo de vehículos se importa desde otro sistema. Para la instalación local, este repositorio incluye una semilla con marcas y modelos ficticios (4 marcas, 264 modelos), que se puede correr más de una vez:
+
+```bash
+docker cp demo/seed-catalogo.sql <contenedor-de-postgres>:/tmp/seed-catalogo.sql
+docker exec <contenedor-de-postgres> psql -U <usuario> -d pucara -f /tmp/seed-catalogo.sql
+```
 
 Tests:
 
@@ -215,7 +219,7 @@ flowchart LR
 | Unitarios | Vitest (cliente), `node:test` (servidor) | El reductor del cotizador y su validación, el armado del pedido, la resolución de aseguradora del catálogo, la comparación de teléfonos, los avisos a asesores, los límites de tamaño de adjuntos. |
 | Integración | `node:test` | La ruta real de ingesta montada en Express, con la base simulada en memoria y la mensajería en modo `mock`: guardado de mensajes entrantes y salientes, promoción de estado en un cierre, rechazo sin token. |
 | Contenido y build | Vitest | Que el HTML prerenderizado de cada ruta pública tenga contenido, contraste de colores, comportamiento responsive, textos legales y de privacidad. |
-| Punta a punta | **⚠ COMPLETAR** | Recorrido del flujo principal: envío del cotizador, creación de la solicitud y aparición en el panel. |
+| Punta a punta | `node:test` por HTTP, contra el servidor levantado y una base PostgreSQL real | El flujo principal completo, sin simular nada del servidor: envío del cotizador, creación de la solicitud, ingreso al panel, aparición en el listado, acuse de recibo registrado, cambio de estado y nota, mensaje entrante del cliente en la conversación, tomar y liberar. El archivo está en [`demo/e2e-flujo-principal.test.mjs`](demo/e2e-flujo-principal.test.mjs). |
 
 Ejemplos de tests, con el identificador del requisito que verifican:
 
@@ -227,7 +231,24 @@ Ejemplos de tests, con el identificador del requisito que verifican:
 Resultado de la corrida del 21/12/2026:
 
 - **Cliente:** 14 archivos, 450 tests, todos en verde.
-- **Servidor:** **⚠ COMPLETAR con la salida de `npm test --prefix server` en la instalación local** (5 archivos de test).
+- **Punta a punta:** 10 tests, todos en verde, sobre la instalación local con PostgreSQL 16 en Docker.
+- **Servidor:** 5 archivos, 47 tests, todos en verde.
+
+```
+✔ [E2E-01] el cotizador sin consentimiento no crea la solicitud
+✔ [E2E-02] un envio completo del cotizador crea la solicitud y devuelve su codigo
+✔ [E2E-03] el panel no entrega solicitudes sin sesion
+✔ [E2E-04] el asesor inicia sesion
+✔ [E2E-05] la solicitud recien creada aparece en el listado del panel
+✔ [E2E-06] el detalle trae el acuse de recibo registrado
+✔ [E2E-07] el asesor cambia el estado y deja una nota
+✔ [E2E-08] un mensaje entrante sin token de ingesta se rechaza
+✔ [E2E-09] un mensaje entrante del cliente llega a la conversacion de su solicitud
+✔ [E2E-10] tomar la conversacion pausa al asistente y liberarla lo reactiva
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+```
 
 ---
 
