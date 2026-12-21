@@ -212,7 +212,7 @@ flowchart LR
 - **Consentimiento.** El alta rechaza un envío sin consentimiento para el tratamiento de datos y guarda esa marca en la solicitud.
 - **La IA no decide.** El copiloto sugiere al asesor y no envía nada por su cuenta; los importes y coberturas que se muestran salen siempre de una cotización real.
 
-### **2.6. Tests**
+### **2.6. Tests (Pruebas)**
 
 | Tipo | Herramienta | Qué cubren |
 |---|---|---|

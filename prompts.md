@@ -39,6 +39,18 @@ Dos tipos de entrada:
 
 ### 0.2. Modelos
 
+El desarrollo se hizo con Claude Code. Los modelos quedaron registrados en la co-autoría de los commits del repositorio (143 de 164 commits llevan la firma del modelo que participó):
+
+| Modelo | Commits co-firmados |
+|---|---|
+| Claude Opus 4.8 | 63 |
+| Claude Opus 5 | 52 |
+| Claude Sonnet 4.6 | 17 |
+| Claude Opus 5.5 | 7 |
+| Claude Fable 5 | 4 |
+
+Dentro del producto, el copiloto que le sugiere respuestas al asesor usa un modelo de la familia Gemini, configurable por variable de entorno.
+
 No se usó un único modelo para todo. El modelo se elige por clase de trabajo, y el criterio está escrito en el manual de agentes del repositorio:
 
 > | Clase de trabajo | Modelo | Por qué |
