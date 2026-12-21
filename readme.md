@@ -114,6 +114,16 @@ docker cp demo/seed-catalogo.sql <contenedor-de-postgres>:/tmp/seed-catalogo.sql
 docker exec <contenedor-de-postgres> psql -U <usuario> -d pucara -f /tmp/seed-catalogo.sql
 ```
 
+**Flujos a verificar**, con la instalación local levantada:
+
+1. **Cotizar.** En el sitio, ir a "Cotizá ahora": Auto, marca ANDINA, un año, un modelo, sin GNC, datos de contacto y consentimiento. Al enviar aparece "Listo." con el código de la solicitud (`PS-AAAA-NNNN`).
+2. **Panel.** Entrar a `/login` con el usuario de prueba. La solicitud recién creada está primera en el listado.
+3. **Gestión.** Abrir la solicitud, pasar el estado a "Cotizada", escribir una nota y tocar "Guardar cambios". La nota aparece en la sección Notas.
+4. **Conversación.** En el detalle, sección WhatsApp: "Tomar conversación", escribir una respuesta y enviarla con Enter, y después "Liberar". Con la mensajería en modo `mock`, el envío queda registrado y no sale a ningún teléfono.
+5. **Punta a punta.** `node --test demo/e2e-flujo-principal.test.mjs` recorre los cuatro pasos anteriores por HTTP.
+
+No hay despliegue público para la revisión, por ser la opción B: la evidencia de funcionamiento es el video.
+
 Tests:
 
 ```bash
